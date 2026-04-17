@@ -1,4 +1,4 @@
-<h1 align="center">Hello,World 👋, I'm CHIennna</h1>
+<h1 align="center">Hello 👋, I'm CHIennna</h1>
 <h3 align="center">An ordinary undergraduate from Fuzhou University, China, hoping to enrich myself through learning and explore the wonders and beauty of more fields.</h3>
 
 <p align="left"> <img src="https://komarev.com/ghpvc/?username=chiennna&label=Profile%20views&color=0e75b6&style=flat" alt="chiennna" /> </p>
@@ -7,7 +7,7 @@
 
 - 🎓 I’m currently working on [Fuzhou University,China](https://www.fzu.edu.cn/)
 
-- 🌱 I’m currently learning **Cplusplus**
+- 🌱 I’m currently learning **Cplusplus** **python** **golang** hoping to do something useful
 
 - 📫 How to reach me **chiennna3505@gmail.com**
 
