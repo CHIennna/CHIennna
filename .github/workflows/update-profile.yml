@@ -1,3 +1,4 @@
+
 name: Update GitHub Profile Assets
 
 on:
@@ -16,13 +17,117 @@ jobs:
       contents: write
 
     steps:
+      - uses: actions/checkout@v4
+
       - name: Generate Snake
         uses: Platane/snk/svg-only@v3
         with:
           github_user_name: CHIennna
           outputs: |
-            dist/snake.svg
+            dist/snake.svg?color_snake=%23ef4444
             dist/snake-dark.svg?palette=github-dark&color_snake=%23ef4444
+
+      - name: Generate Dark Stats
+        uses: stats-organization/github-readme-stats-action@v2
+        with:
+          card: stats
+          options: username=CHIennna&show_icons=true&title_color=f87171&icon_color=4ade80&text_color=e6edf3&bg_color=0d1117&border_color=245c38&ring_color=e8c438
+          path: dist/stats-dark.svg
+          token: ${{ secrets.GITHUB_TOKEN }}
+          fail_on_error: true
+
+      - name: Generate Light Stats
+        uses: stats-organization/github-readme-stats-action@v2
+        with:
+          card: stats
+          options: username=CHIennna&show_icons=true&title_color=c0392b&icon_color=22863a&text_color=24292f&bg_color=ffffff&border_color=245c38&ring_color=d4af37
+          path: dist/stats-light.svg
+          token: ${{ secrets.GITHUB_TOKEN }}
+          fail_on_error: true
+
+      - name: Add Christmas Decorations
+        shell: python
+        run: |
+          import xml.etree.ElementTree as ET
+          from pathlib import Path
+
+          ns = "http://www.w3.org/2000/svg"
+          ET.register_namespace("", ns)
+
+          def tag(name):
+              return "{" + ns + "}" + name
+
+          colors = [
+              "#ef4444", "#22c55e",
+              "#facc15", "#38bdf8"
+          ]
+
+          for file in Path("dist").glob("*.svg"):
+              tree = ET.parse(file)
+              root = tree.getroot()
+
+              viewbox = root.get("viewBox")
+              if viewbox:
+                  x, y, w, h = map(float, viewbox.split())
+              else:
+                  x, y = 0, 0
+                  w = float(root.get("width", "465").replace("px", ""))
+                  h = float(root.get("height", "195").replace("px", ""))
+
+              g = ET.SubElement(root, tag("g"))
+
+              # Christmas lights
+              d = f"M {x+5} {y+3}"
+              for i in range(int((w-10)/24)):
+                  d += " q 12 7 24 0"
+
+              ET.SubElement(g, tag("path"), {
+                  "d": d,
+                  "fill": "none",
+                  "stroke": "#245c38",
+                  "stroke-width": "1.5"
+              })
+
+              for i in range(int((w-10)/24)):
+                  ET.SubElement(g, tag("ellipse"), {
+                      "cx": str(x+17+i*24),
+                      "cy": str(y+8),
+                      "rx": "2",
+                      "ry": "3",
+                      "fill": colors[i%4]
+                  })
+
+              # Animated snow
+              for i in range(16):
+                  flake = ET.SubElement(g, tag("circle"), {
+                      "cx": str(x+10+(i*73)%(int(w)-20)),
+                      "cy": str(y),
+                      "r": str(1+i%3*0.4),
+                      "fill": "#b8c7d9",
+                      "opacity": "0.45"
+                  })
+
+                  ET.SubElement(flake, tag("animate"), {
+                      "attributeName": "cy",
+                      "from": str(y),
+                      "to": str(y+h),
+                      "dur": str(5+i%6)+"s",
+                      "begin": str(-i*0.7)+"s",
+                      "repeatCount": "indefinite"
+                  })
+
+              # Candy cane border
+              if file.name.startswith("stats"):
+                  for i in range(int(w/12)):
+                      ET.SubElement(g, tag("rect"), {
+                          "x": str(x+i*12),
+                          "y": str(y+h-3),
+                          "width": "12",
+                          "height": "3",
+                          "fill": "#ef4444" if i%2==0 else "#eeeeee"
+                      })
+
+              tree.write(file, encoding="unicode")
 
       - name: Publish SVG
         uses: crazy-max/ghaction-github-pages@v4
