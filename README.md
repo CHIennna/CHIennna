@@ -86,7 +86,5 @@ the wonders and beauty of more fields.
 ## 🏆 GitHub Trophies
 
 <p align="left">
-  <a href="https://github.com/ryo-ma/github-profile-trophy">
-    <img src="https://github-profile-trophy.vercel.app/?username=chiennna&theme=onedark&no-frame=true&no-bg=true" alt="GitHub Trophies" />
-  </a>
+  <img src="https://github-profile-trophy-liard-delta.vercel.app/?username=chiennna&theme=onedark&no-frame=true&no-bg=true" alt="GitHub Trophies" />
 </p>
